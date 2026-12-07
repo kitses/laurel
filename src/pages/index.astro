@@ -5,6 +5,7 @@ import Navbar from "../components/Navbar.astro";
 import Sidebar from "../components/Sidebar.astro";
 import HomeCarousel from "../components/HomeCarousel";
 import { getCarouselArrowColors } from "../lib/carousel";
+import { generatedFeatureImage } from "../lib/generatedFeatureImage";
 import { decorateNotices } from "../utils/notices";
 import { formatDate } from "../lib/dates";
 
@@ -20,7 +21,7 @@ const carouselPosts = await Promise.all(
 		dateDisplay: formatDate(post.data.date),
 		author: post.data.author,
 		href: `/posts/${post.id}/`,
-		featureImage: post.data.feature_image,
+		featureImage: post.data.feature_image ?? generatedFeatureImage(post.id),
 		arrowColors: await getCarouselArrowColors(post.data.feature_image),
 	})),
 );

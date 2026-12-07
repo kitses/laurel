@@ -101,8 +101,8 @@ export async function getCarouselArrowColors(
 ): Promise<CarouselArrowColors> {
 	if (!featureImage) {
 		return {
-			previous: lightColor,
-			next: lightColor,
+			previous: darkColor,
+			next: darkColor,
 		};
 	}
 

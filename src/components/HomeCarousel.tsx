@@ -7,7 +7,7 @@ type CarouselPost = {
 	dateDisplay: string;
 	author: string;
 	href: string;
-	featureImage?: string;
+	featureImage: string;
 	arrowColors: {
 		previous: string;
 		next: string;
@@ -204,14 +204,12 @@ export default function HomeCarousel({ posts }: HomeCarouselProps) {
 					aria-hidden={index !== activeIndex}
 					tabIndex={index === activeIndex ? undefined : -1}
 				>
-					{post.featureImage && (
-						<img
-							className="carouselimage"
-							src={post.featureImage}
-							alt=""
-							fetchpriority="high"
-						/>
-					)}
+					<img
+						className="carouselimage"
+						src={post.featureImage}
+						alt=""
+						fetchpriority="high"
+					/>
 					<div className="carouselgradient" />
 					<div className="carouseltext">
 						<p>
